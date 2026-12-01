@@ -3,7 +3,7 @@ const E='#VALUE! #N/A #REF! #NUM! #DIV/0! #CIRC! #NAME?'.split(' ').map(e=>({e})
 const isE=v=>v?.e;
 const rc=s=>[s.charCodeAt(0)-64,+s.slice(1)];
 const TR=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?\d+(?::\$?[A-Z]\$?\d+)?)|(\w[\w.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
-function parse(s,RL){const T=[];let i=0,m;TR.lastIndex=0;while(m=TR.exec(s))T.push(m);
+function parse(s,RL){const T=[];let i=0,m;while(m=TR.exec(s))T.push(m);
 const O=v=>T[i]&&T[i][5]===v;
 function ex(p){let a,o;if(O('-')||O('+')){const q=T[i++][5];a=['u',q,ex(6)];}else a=pr();
 while(O('%')){i++;a=['p',a];}
@@ -67,7 +67,7 @@ if(o==='&'){const s=S(a);if(isE(s))return s;const t=S(b);return isE(t)?t:s+t;}
 if(/^[=<>]/.test(o)){if(isE(a))return a;if(isE(b))return b;const r=ord(a,b);return{'=':r===0,'<>':r!==0,'<':r<0,'<=':r<=0,'>':r>0,'>=':r>=0}[o];}
 const x=N(a);if(isE(x))return x;const y=N(b);if(isE(y))return y;
 if(o==='/')return y===0?DV:fin(x/y);
-if(o==='^'){if(x===0&&y===0)return NM;if(x===0&&y<0)return DV;const p=x**y;return Number.isNaN(p)?NM:fin(p);}
+if(o==='^'){if(x===0&&y===0)return NM;if(x===0&&y<0)return DV;const p=x**y;return p!==p?NM:fin(p);}
 return fin(o==='+'?x+y:o==='-'?x-y:x*y);}
 function ev(n){switch(n[0]){
 case 'l':return n[1];
